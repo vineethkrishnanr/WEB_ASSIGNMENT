@@ -1,0 +1,23 @@
+Different customers may interact with our website differently:
+    1- A visually impaired customer uses a screen reader.
+    2- A customer cannot use a mouse and navigates using a keyboard.
+    3- A customer searches Google to find our laptop.
+
+- Accessibility:
+    Makes websites usable by people with disabilities.
+- Keyboard Accessibility:
+    Allows users to navigate and operate a website using a keyboard.
+- SEO:
+    Helps search engines understand and discover website content.
+- Performance Optimization:
+    Helps browsers load and display website content efficiently.
+
+ARIA stands for: Accessible Rich internet Applications.
+	Eg:
+		<button type="button" aria-label="Search products">
+		</button>
+
+Attribute	Purpose Example
+aria-label	Provides an accessible name Search button
+aria-labelledby	Connects an element to another element's label
+aria-hidden	Hides decorative or irrelevant content from assi

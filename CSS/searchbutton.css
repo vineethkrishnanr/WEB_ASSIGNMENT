@@ -1,0 +1,21 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 300px;
+    gap: 0;
+}
+.search{
+    width: 500px;
+    height: 35px;
+    border: 1;
+    border-color: black;
+    margin-right: 0;
+}
+.submit{
+    background-color: rgb(0, 157, 255);
+    width: 140px;
+    height: 35px;
+    margin-left: 0;
+    color: white;
+}

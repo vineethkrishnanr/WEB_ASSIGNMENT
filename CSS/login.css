@@ -1,0 +1,24 @@
+.login-btn {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    width: 480px;
+}
+.login-btn1{
+    background-color: #F44336;
+    color: white;
+    border: none;
+    width: 80px;
+    height: 30px;
+}
+.forgot{
+    color: black;
+}
+input[type="checkbox"] {
+    accent-color: rgb(235, 66, 4);
+}
+.last{
+    background-color: rgb(208, 208, 208);
+}

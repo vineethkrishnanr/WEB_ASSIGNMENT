@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="../CSS/contact_form.css">
+</head>
+<body>
+    <div class="contact">
+    <h2>Contact Form</h2>
+    <form action="#" method="post">
+        <label for="fname">First Name</label>
+        <br>
+        <input type="text"
+               id="fname"
+               name="firstname"
+               placeholder="Your name.."
+               required>
+
+        <br><br>
+
+        <label for="lname">Last Name</label>
+        <br>
+        <input type="text"
+               id="lname"
+               name="lastname"
+               placeholder="Your last name.."
+               required>
+
+        <br><br>
+
+        <label for="country">Country</label>
+        <br>
+
+        <select class="country" id="country" name="country">
+            <option value="australia" selected>Australia</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+            <option value="canada">Canada</option>
+        </select>
+
+        <br><br>
+
+        <label for="subject">Subject</label>
+        <br>
+
+        <textarea id="subject"
+                  name="subject"
+                  rows="8"
+                  cols="70"
+                  placeholder="Write something.."></textarea>
+
+        <br><br>
+
+        <input type="submit" value="Submit" class="submit">
+    </div>
+    </form>
+
+</body>
+</html>
