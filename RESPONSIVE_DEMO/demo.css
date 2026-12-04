@@ -1,0 +1,199 @@
+:root {
+  --teal: #044a50;
+  --ink: #0f1b3d;
+  --muted: #5b6478;
+  --line: #c9ced6;
+  --page: #f3f7fd;
+  --card: #ffffff;
+  --link: #1a5fd0;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.6fr) 1.6fr;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* ---------- Left banner ---------- */
+.intro {
+  background: var(--teal);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px 26px;
+}
+
+.intro h1 {
+  margin: 0 0 20px;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.intro ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 12px;
+  font-size: 1.05rem;
+}
+
+.intro li::marker { font-size: 1.1em; }
+
+/* ---------- Form card ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 28px 28px;
+  box-shadow: 0 1px 4px rgba(15, 27, 61, 0.08);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 28px 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field { margin-bottom: 16px; min-width: 0; }
+
+label, legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 16px;
+  min-height: 48px;
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+input::placeholder { color: #6b7280; }
+
+select { appearance: auto; }
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #5aa9ff;
+  outline-offset: 2px;
+}
+
+/* ---------- Radios & checkboxes ---------- */
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 4px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 1.05rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #1a6fe0;
+  flex: none;
+}
+
+.checks { display: grid; gap: 8px; margin: 18px 0 20px; }
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+a { color: var(--link); }
+
+/* ---------- Buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 8px;
+  border: 2px solid var(--teal);
+  cursor: pointer;
+}
+
+.primary { background: var(--teal); color: #fff; }
+.primary:hover { background: #033a3f; }
+
+.secondary { background: #fff; color: var(--ink); border-color: var(--ink); }
+.secondary:hover { background: #f1f3f7; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .intro { padding: 22px 20px; }
+  .intro h1 { margin-bottom: 14px; }
+}
+
+@media (max-width: 560px) {
+  body { padding: 10px; }
+  .card { padding: 20px 16px 24px; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .actions button { flex: 1 1 100%; }
+}

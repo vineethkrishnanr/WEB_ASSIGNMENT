@@ -1,0 +1,141 @@
+javascript
+-------------
+
+what is javascript?
+
+	javascript is a lightweight interpreted programming language that runs inside the web browser.it is the client side scripting language of the web. it sits alongside two other technologies.
+
+HTML gives the page its structure(the skeleton)
+css give the page its style(the clothes)
+javascripts gives the page its behaviour(the muscles)
+
+why use javascript?
+
+interactivity: pages respond to click,typing,scrolling nad hovering.
+instant feedback: form validation happens in the browser without waiting for the server.
+
+Dynamic content: you can update parts of a page without reloading it( for example live search,chat and notifications)
+reduced server load: small task run on the users device instead of server.
+
+wide reach:every browser support it and no installation needed.
+
+beyond the browser: with Node.js it also runs on servers, and it is used for mobile apps and desktop apps.
+
+BOM-Browser object Model
+    object the browser gives you to control the window itself
+    Navigate, read device info, set timers, store data(local storage and session storage)
+    window , location ,history ,navigator ,screen
+
+DOM-Document object Model
+
+	The HTML page converted into a tree of objects
+	change content,style and structure without reloading
+	document.getElemtById(),createElement(),addEventListener()
+
+Example on DOM:
+----------------
+	1.SELECT: find a node in the tree
+	  const heading=document.getElementById("heading");
+
+	2.READ/CHANGE content and style
+	   heading.textcontent = "Hello,DOM";
+
+	3.TRAVERSE the hierarchy
+	    const list = document.getElementById("list")
+	    console.log(list.parentNode);
+
+	4.EVENT: react to the user
+	    heading.addEventListener("click",() => {
+		alert("you clicked the heading");
+	   });
+
+Example on BOM:
+----------------
+		1.Window: the global object
+		    window.alert("Welcome!");
+		
+		2.location:current URL and Navigation
+		     console.log(location.href);
+		     console.log(location.pathname);
+		
+		3.Redirect
+			location.href="https//:example.com"; //redirect to another page
+			location.reload();
+
+		4.History:browser visited pages in this tab
+		   history.back();
+		   history.forward();
+		   navigator.language();
+		   console.log(screen.width,screen.height);
+
+		5.storage(also part of window)
+		  localStorage.setltem("user","Anu");
+		  console.log(localStorage.getltem("user"));
+
+1. HTML Page – .htm, .html, welcome.html
+2. Open in browser – Browser downloads the HTML page using HTTP/HTTPS.
+3. DOM Tree – Browser builds the DOM tree from HTML.
+4. JavaScript Engine – When the browser finds a <script> tag, JavaScript engine reads and executes the code.
+5. DOM and BOM – JavaScript uses DOM to change the webpage and BOM to interact with the browser.
+6. Events – Browser listens for events like click, input, load, etc., and runs functions when they happen.
+
+Interview Questions
+--------------------
+JavaScript interview questions
+
+1. What are the different ways to declare variables in JavaScript?
+    var → function scoped, allows redeclaration.
+    let → block scoped, cannot be redeclared.
+    const → block scoped, cannot be reassigned.
+
+2. What is the difference between undefined, null, and NaN?
+    undefined → variable declared but not assigned.
+    null → intentional empty value.
+    NaN → Not a Number, appears in invalid math operations.
+
+3. What are the JavaScript Data Types?
+    Primitive → Number, String, Boolean, Undefined, Null, BigInt, Symbol.
+    Non-Primitive → Objects (Arrays, Functions, Dates, etc.).
+
+4. What is the difference between == and ===?
+    == → compares values only (performs type conversion).
+    === → compares values + types (strict equality).
+    console.log(5 == "5"); // true
+    console.log(5 === "5"); // false
+
+5. What is Hoisting in JavaScript?
+    JavaScript moves declarations to the top of scope before execution.
+    var is hoisted with undefined.
+    let and const are hoisted but in Temporal Dead Zone.
+    Functions are fully hoisted.
+
+6. What are the types of Scope in JavaScript?
+    Global Scope: accessible everywhere.
+    Function scope: accessible inside a function.
+
+7. What is a Function in JavaScript?
+    A reusable block of code.
+    Can be declared in 3 ways: Declaration, Expression, Arrow function.
+
+8. What is the difference between Function Declaration and Function Expression?
+    Function Declaration → hoisted, can be called before definition.
+    Function Expression → not hoisted
+
+    sayHello(); // hoisted. Works
+    function sayHello() {
+        console.log("Hi");
+    }
+
+    greet(); // Error: Cannot access before initialization
+    const greet = function() {
+        console.log("Hello");
+    };
+    greet(); // Works
+
+9. What is the difference between var and let in loops?
+    var → same variable reused, function scoped.
+    let → new variable for each loop iteration (block scoped).
+
+10. What is an Object in JavaScript?
+    An object is a collection of key-value pairs.
+    Values can be properties or methods.

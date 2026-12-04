@@ -1,0 +1,22 @@
+what is bootstrap and why use it?
+	Bootstrap is a free open-source front-end framework made of ready-made css classes and a little javascript.it give you a responsive grid,buttons ,navbars,cards,forms,models and more.
+
+why use it?
+  .speed:build a clean page in minutes instead of writing hundresds of lines of css
+  .Responsive by default:The same oage adapts to phone , tablet and desktop
+  .consistency:every component follows one design system
+
+Adding Bootstrap:
+ 1:include Bootstrap via CND-(Content Delivery Network).host Bootstrap files online so you can link them instead of downloarding.
+ 2:Downloard Bootstrap and keep it in project folder
+
+(none)		small		0px
+sm		Large phones	576px
+md		Tablets		768px
+ig		Laptops		992px
+xl		Desktop		1200px
+
+*****************************************
+A top navigation bar that collapses into a "hamburger" menu on phones.
+-navbar-expand-lg:full menu on laptops, hamburger below 992px
+bg-dark+navbar-dark:dark background with light text

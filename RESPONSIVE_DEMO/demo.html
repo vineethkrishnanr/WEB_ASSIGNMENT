@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Market</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="page">
+
+    <section class="intro">
+      <h1>Open your Harbor Market account</h1>
+      <ul>
+        <li>Track your order from checkout to delivery</li>
+        <li>Save your address for faster checkout</li>
+        <li>Get ready rushes &amp; latest featured</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <form action="#" method="post">
+
+        <h2>Your details</h2>
+
+        <div class="row">
+          <div class="field">
+            <label for="first">First name</label>
+            <input type="text" id="first" name="first" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="last">Last name</label>
+            <input type="text" id="last" name="last" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" name="dob">
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Gender (optional)</legend>
+          <div class="radios">
+            <label class="choice"><input type="radio" name="gender" value="female" checked> Female</label>
+            <label class="choice"><input type="radio" name="gender" value="male"> Male</label>
+            <label class="choice"><input type="radio" name="gender" value="none"> Prefer not to say</label>
+          </div>
+        </fieldset>
+
+        <h3>Delivery address</h3>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country" autocomplete="country-name">
+            <option value="">Choose your country</option>
+            <option>India</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Singapore</option>
+            <option>United Arab Emirates</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="street">Street address</label>
+          <textarea id="street" name="street" autocomplete="street-address"></textarea>
+        </div>
+
+        <h3>Create a password</h3>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" aria-describedby="pw-hint">
+          <p class="hint" id="pw-hint">Use 8 or more characters with a mix of letters and numbers.</p>
+        </div>
+
+        <div class="checks">
+          <label class="choice"><input type="checkbox" name="news" checked> Email me about sales and new arrivals</label>
+          <label class="choice"><input type="checkbox" name="terms" checked required> <span>I agree to the <a href="#">terms and conditions</a></span></label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Create my account</button>
+          <button type="reset" class="secondary">Clear form</button>
+        </div>
+
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
