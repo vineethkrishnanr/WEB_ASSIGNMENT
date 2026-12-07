@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Technician</title>
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><b>Lab Technician Dashboard</b>
+    <span>Hello, <span id="userName"></span> <a href="#" onclick="logout()">Logout</a></span></header>
+  <div class="container">
+    <div class="box">
+      <h2>Tests</h2>
+      <table id="testTable"></table>
+    </div>
+    <div class="box" id="resultBox" style="display:none">
+      <h2>Enter result for <span id="testName"></span></h2>
+      <textarea id="result"></textarea>
+      <p class="error" id="resultErr"></p>
+      <button onclick="saveResult()">Save result</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    checkRole(3);  
+    var selectedIndex = -1;
+    function showTests() {
+      var tests = getData("tests");
+      var html = "<tr><th>Patient</th><th>Test</th><th>Result</th></tr>";
+      for (var i = 0; i < tests.length; i++) {
+        var resultCell;
+        if (tests[i].result == "") {
+          resultCell = "<button onclick='pickTest(" + i + ")'>Enter result</button>";
+        } else {
+          resultCell = tests[i].result;
+        }
+        html += "<tr><td>" + tests[i].patient + "</td><td>" + tests[i].test + "</td><td>" + resultCell + "</td></tr>";
+      }
+      document.getElementById("testTable").innerHTML = html;
+    }
+
+    function pickTest(index) {
+      selectedIndex = index;
+      var tests = getData("tests");
+      document.getElementById("testName").innerText = tests[index].patient + " (" + tests[index].test + ")";
+      document.getElementById("resultBox").style.display = "block";
+    }
+
+    function saveResult() {
+      var result = document.getElementById("result").value.trim();
+      if (result == "") {
+        document.getElementById("resultErr").innerText = "Enter the result.";
+        return;
+      }
+      var tests = getData("tests");
+      tests[selectedIndex].result = result;
+      saveData("tests", tests);
+
+      document.getElementById("result").value = "";
+      document.getElementById("resultErr").innerText = "";
+      document.getElementById("resultBox").style.display = "none";
+      showTests();
+    }
+
+    showTests();
+  </script>
+</body>
+</html>

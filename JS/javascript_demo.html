@@ -8,7 +8,15 @@
 </head>
 <body>
     <h1>Javascript Demo</h1>
+    <input type="text" id="myname" value="Demo" placeholder="Enter name">
+    <button type="button" id="btnClick" onclick="handleClick()">Click Me</button>
     <!--Javascript Tag-->
     <script src="myscript.js"></script>
+    <script>
+        let handleClick = function (event){
+            //alert(document.getElementById("myname").value)
+            document.getElementById("myname").value = "faith InfoTech";
+        }
+    </script>
 </body>
 </html>

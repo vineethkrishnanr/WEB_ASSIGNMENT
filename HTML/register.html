@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="../CSS/register.css">
+</head>
+<body>
+    <h1>Registration form</h1>
+    <form onsubmit="return validateForm()">
+
+        <label>Full Name</label>
+        <input type="text" id="fullname" placeholder="Full Name">
+        <p class ="error" id="nameError"></p>
+
+        <label>Email Address</label>
+        <input type="text" id="email" placeholder="Email Address">
+        <p class ="error" id="emailError"></p>
+
+        <label>Phone</label>
+        <input type="text" id="phone" placeholder="Phone number">
+        <p class="error" id="phoneError"></p>
+
+        <label>Password</label>
+        <input type="text" id="Password" placeholder="Password">
+        <p class ="error" id="PasswordError"></p>
+
+        <label>Confirm Password</label>
+        <input type="text" id="ConfirmPassword" placeholder="Confirm Password">
+        <p class ="error" id="ConfirmError"></p>
+
+        <button type ="submit">Register</button>
+        <p id="success"></p>
+
+    </form>
+
+    <script src="../JS/register.js"></script>
+</body>
+</html>

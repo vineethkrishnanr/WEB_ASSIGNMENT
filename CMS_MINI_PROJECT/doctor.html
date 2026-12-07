@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor</title>
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><b>Doctor Dashboard</b>
+    <span>Hello, <span id="userName"></span> <a href="#" onclick="logout()">Logout</a></span></header>
+  <div class="container">
+    <div class="box">
+      <h2>Waiting Patients</h2>
+      <table id="waitingTable"></table>
+    </div>
+
+    <div class="box" id="consultBox" style="display:none">
+      <h2>Consultation: <span id="patientName"></span></h2>
+      <label>Diagnosis</label>
+      <textarea id="diagnosis"></textarea>
+      <p class="error" id="diagErr"></p>
+      <label>Medicines</label>
+      <textarea id="medicines"></textarea>
+      <p class="error" id="medErr"></p>
+      <label>Lab test (optional)</label>
+      <input type="text" id="labTest">
+      <button onclick="saveConsultation()">Save</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    checkRole(2); 
+    var selectedIndex = -1;  
+    function showWaiting() {
+      var patients = getData("patients");
+      var html = "<tr><th>Name</th><th>Age</th><th>Doctor</th><th></th></tr>";
+      for (var i = 0; i < patients.length; i++) {
+        if (patients[i].status == "Waiting") {
+          html += "<tr><td>" + patients[i].name + "</td><td>" + patients[i].age + "</td><td>" +
+                  patients[i].doctor + "</td><td><button onclick='startConsult(" + i + ")'>Consult</button></td></tr>";
+        }
+      }
+      document.getElementById("waitingTable").innerHTML = html;
+    }
+
+    function startConsult(index) {
+      selectedIndex = index;
+      var patients = getData("patients");
+      document.getElementById("patientName").innerText = patients[index].name;
+      document.getElementById("consultBox").style.display = "block";
+    }
+
+    function saveConsultation() {
+      var diagnosis = document.getElementById("diagnosis").value.trim();
+      var medicines = document.getElementById("medicines").value.trim();
+      var labTest = document.getElementById("labTest").value.trim();
+
+      document.getElementById("diagErr").innerText = "";
+      document.getElementById("medErr").innerText = "";
+
+      if (diagnosis == "") {
+        document.getElementById("diagErr").innerText = "Enter a diagnosis.";
+        return;
+      }
+      if (medicines == "") {
+        document.getElementById("medErr").innerText = "Enter medicines.";
+        return;
+      }
+
+      var patients = getData("patients");
+      var patient = patients[selectedIndex];
+      patient.status = "Consulted";
+      saveData("patients", patients);
+
+      var prescriptions = getData("prescriptions");
+      prescriptions.push({ patient: patient.name, medicines: medicines, given: false });
+      saveData("prescriptions", prescriptions);
+
+      if (labTest != "") {
+        var tests = getData("tests");
+        tests.push({ patient: patient.name, test: labTest, result: "" });
+        saveData("tests", tests);
+      }
+
+      document.getElementById("diagnosis").value = "";
+      document.getElementById("medicines").value = "";
+      document.getElementById("labTest").value = "";
+      document.getElementById("consultBox").style.display = "none";
+      showWaiting();
+      alert("Consultation saved.");
+    }
+
+    showWaiting();
+  </script>
+</body>
+</html>

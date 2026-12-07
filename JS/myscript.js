@@ -1,3 +1,4 @@
+/*
 //OPERATORS
 let a = 10 , b=3;
 //Logical: && (and), || (or), ! (not)
@@ -73,9 +74,10 @@ function add(a,b){
 console.log(add(5,5));
 
 myItems = ['Milk','Bread','Butter']
-myItems.array.forEach(element => {
-    alert(element)
+myItems.forEach(element => {
+    //alert(element)
 });
+*/
 
 // Class and Objects
 // Constructor, this
@@ -88,6 +90,12 @@ class Person{
     }
     // Methods
     greet(){
-        "Hello!" + " "+ this.name
+        return "Hello!" + " "+ this.name;
     }
 }
+
+// Create an Object -- instance
+new Person("Tom",25); //anonymous object
+
+const firstEmployee = new Person("Sanjay",36);
+console.log(firstEmployee.greet())

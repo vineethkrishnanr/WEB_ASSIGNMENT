@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box login-box">
+    <h2>Staff Login</h2>
+    <label>Username</label>
+    <input type="text" id="username">
+    <label>Password</label>
+    <input type="password" id="password">
+    <p class="error" id="msg"></p>
+    <button onclick="login()">Login</button>
+    <p><small>reception/rec123, doctor/doc123, lab/lab123, pharmacy/ph123</small></p>
+  </div>
+
+  <script>
+    history.pushState(null, "", location.href);
+    window.onpopstate = function () {
+      history.go(1);
+    };
+
+    var users = [
+      { username: "reception", password: "rec123", roleId: 1, name: "Receptionist", page: "receptionist.html" },
+      { username: "doctor",    password: "doc123", roleId: 2, name: "Doctor",       page: "doctor.html" },
+      { username: "lab",       password: "lab123", roleId: 3, name: "Lab Technician", page: "lab.html" },
+      { username: "pharmacy",  password: "ph123",  roleId: 4, name: "Pharmacist",   page: "pharmacist.html" }
+    ];
+
+    function login() {
+      var username = document.getElementById("username").value.trim();
+      var password = document.getElementById("password").value;
+      var msg = document.getElementById("msg");
+
+      if (username == "" || password == "") {
+        msg.innerText = "Please enter username and password.";
+        return;
+      }
+
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].username == username && users[i].password == password) {
+          sessionStorage.setItem("roleId", users[i].roleId);
+          sessionStorage.setItem("userName", users[i].name);
+          window.location.replace(users[i].page);
+          return;
+        }
+      }
+      msg.innerText = "Wrong username or password.";
+    }
+  </script>
+</body>
+</html>
